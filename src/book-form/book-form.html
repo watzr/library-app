@@ -1,0 +1,23 @@
+<h1>Books</h1>
+<form [formGroup]='bookFormGroup'>
+    <div>
+        <label for="name">Name: </label>
+        <input type="text" formControlName="name">
+    </div>
+    <br/>
+    <div>
+        <label for="genre">Genre: </label>
+    <select formControlName="genre">
+        <option *ngFor="let genre of genres" [ngValue]="genre">{{ genre }}</option>
+    </select>
+    </div>
+    <br>
+    <div>
+        <textarea formControlName="genreList" placeholder="Genre List" style="height: 3.5cm;"></textarea>
+    </div>
+</form>
+<br/>
+<div>
+    <button (click)="getGenreList()">Genre List</button>
+    <button (click)="onSubmit()">Submit</button>
+</div>
